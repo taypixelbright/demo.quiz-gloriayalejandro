@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué tan bien conoces a Gloria y Alejandro?</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3ede7">
+<meta property="og:title" content="¿Qué tan bien conoces a Gloria y Alejandro?">
+<meta property="og:description" content="Demo del test de la invitación: 6 preguntas, 15 segundos cada una.">
+<link rel="icon" href="img/centro.webp">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/kuu7cmm.css">
+<style>
+/* Paleta final: coral, olivo, naranja, azul, crema y oscuro */
+:root{color-scheme:light;--coral:#E9475E;--olivo:#8C8849;--naranja:#FAA236;--azul:#93CAF3;--crema:#F1E7DD;--tinta:#1C290D;
+  --titulo:"adobe-caslon-pro","Adobe Caslon Pro","Libre Caslon Text",Georgia,serif;--texto:"brandon-text","Brandon Text",Jost,"Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--crema);color:var(--tinta);font:400 17px/1.45 var(--texto);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+[tabindex="-1"]:focus{outline:none}
+button:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+h1,h2{font-family:var(--titulo);font-weight:400;margin:0;text-wrap:balance}
+.fondo{position:fixed;inset:0;background:url(img/fondo-01_atardecer_mobile.webp) bottom/cover;opacity:.5}
+@media(orientation:landscape){.fondo{background-image:url(img/fondo-01_atardecer_desktop.webp)}}
+#lienzo,#detras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#detras{z-index:1}
+.pantalla{position:fixed;inset:0;z-index:2;display:grid;justify-items:center;text-align:center;padding:20px max(20px,calc(50vw - 270px))}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.primario{border:0;border-radius:99px;background:var(--tinta);color:#fff;padding:14px 34px;min-height:52px;font-size:19px;transition:transform .15s}
+.primario:active{transform:scale(.96)}
+.sonido{position:fixed;z-index:8;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.sonido svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sonido[aria-pressed=false] .ondas,.sonido[aria-pressed=true] .tache{display:none}
+
+/* Montoncito: la ilustración de los pétalos caídos */
+.montoncito{position:fixed;z-index:1;left:50%;bottom:-6px;width:min(clamp(520px,136vw,760px),66vh);translate:-50% 0;pointer-events:none;transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .35s;transform-origin:50% 100%}
+.montoncito.lejos{transform:translateY(70%);opacity:0}
+.montoncito.vuela{transform:scale(1.25,.5);opacity:0;transition-duration:.3s}
+
+/* Portada */
+#portada{grid-template-rows:minmax(0,1fr) auto minmax(24px,.3fr);gap:16px}
+#portada .hueco{width:min(100%,46vh);height:100%}
+#portada h1{font-size:clamp(32px,8.6vw,50px);line-height:1.08}
+#portada p{margin:14px 0 24px}
+#portada small{display:block;margin-top:16px;font-size:15px}
+
+/* Pregunta */
+#juego{grid-template-rows:24px minmax(110px,1fr) auto clamp(84px,15vh,150px);gap:clamp(8px,1.6vh,18px)}
+.avance{display:flex;gap:8px;align-items:center}
+.avance i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--tinta);transition:background .3s,transform .3s}
+.avance i.hecho{background:var(--tinta)}.avance i.hoy{background:var(--naranja);transform:scale(1.35)}
+.reloj{position:relative;width:min(100%,38vh,320px);height:100%;display:grid;place-items:center}
+.reloj img{position:absolute;max-width:88%;max-height:88%;opacity:0}
+.tarjeta{width:100%}
+.tarjeta h2{font-size:clamp(24px,6.2vw,34px);line-height:1.15;min-height:2.3em;display:grid;place-items:center}
+.aviso{height:28px;font-size:18px;font-weight:500}
+.opciones{display:grid;gap:10px}
+.opcion{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:9px 16px 9px 10px;text-align:left;border:1.5px solid rgb(28 41 13/.22);border-radius:18px;background:#FCF8F3;line-height:1.25;transition:opacity .4s,filter .5s,transform .5s,border-color .2s}
+.opcion b{position:relative;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:500}
+.opcion span{position:relative}
+.opcion::before{content:"";position:absolute;inset:-14px -22px;background:url(img/mancha-si.webp) center/100% 100%;clip-path:circle(0 at var(--x,50%) var(--y,50%))}
+@media(hover:hover){.opcion:not(:disabled):hover{border-color:var(--tinta);transform:translateY(-1px)}}
+.opcion:disabled{cursor:default}
+.contestada .opcion:not(.bien,.mal){color:rgb(28 41 13/.45);border-color:rgb(28 41 13/.1)}
+.opcion.bien{border-color:var(--naranja)}
+.opcion.bien::before{clip-path:circle(150% at var(--x,50%) var(--y,50%));transition:clip-path .65s ease-out}
+.opcion.mal{transform:rotate(-1.6deg) translateY(5px) scale(.98);background:#DCCFC1}
+.entra>*{animation:entra .5s both cubic-bezier(.2,.8,.3,1)}
+.entra .opcion:nth-child(2){animation-delay:.06s}.entra .opcion:nth-child(3){animation-delay:.12s}
+@keyframes entra{from{opacity:0;transform:translateY(26px)}}
+
+/* Guiños */
+.pum{animation:pum 1.7s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes pum{0%{opacity:0;transform:scale(.2) rotate(-25deg)}30%,85%{opacity:1;transform:none}100%{opacity:0;transform:scale(.9)}}
+@property --ab{syntax:"<angle>";inherits:false;initial-value:0deg}
+.abre{animation:abre 1.9s both;-webkit-mask:conic-gradient(from 268deg at 50% 88%,#000 var(--ab),#0000 calc(var(--ab) + 1deg));mask:conic-gradient(from 268deg at 50% 88%,#000 var(--ab),#0000 calc(var(--ab) + 1deg))}
+@keyframes abre{0%{opacity:1;--ab:6deg}40%{--ab:359deg;transform:none}55%{transform:rotate(-9deg)}70%{transform:rotate(9deg)}85%{opacity:1;--ab:359deg;transform:none}100%{opacity:0;--ab:359deg}}
+.puerta{position:fixed;z-index:9;top:0;bottom:0;width:50.2%;background:radial-gradient(120% 60% at 30% 20%,#a5a163,#0000 70%),radial-gradient(90% 50% at 70% 85%,#74713a,#0000 70%),var(--olivo);transition:transform .55s cubic-bezier(.6,0,.3,1);visibility:hidden}
+.puerta::after{content:"";position:absolute;inset:26px;border:1.5px solid rgb(241 231 221/.55)}
+.puerta.i{left:0;transform:translateX(-101%)}.puerta.d{right:0;transform:translateX(101%)}
+.puerta.cerrada{transform:none}.puerta.viva{visibility:visible}
+
+/* Final */
+#final{grid-template-rows:minmax(20px,1fr) auto minmax(0,.8fr) clamp(110px,20vh,190px)}
+#final .total{font:400 clamp(56px,17vw,96px)/1 var(--titulo);margin:6px 0 24px;white-space:nowrap}
+#final h2{font-size:clamp(23px,6vw,32px);line-height:1.2}
+#final p{margin:0;font-size:18px}
+#final .otra{margin-top:18px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-size:15px;min-height:44px}
+@media(max-height:620px){.tarjeta h2{font-size:22px}.opcion{min-height:48px}.opciones{gap:7px}#juego{grid-template-rows:20px minmax(90px,1fr) auto 34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.guino.on{opacity:1}}
+
+/* ===== Diseño actual de la invitación (Figma) ===== */
+:root{--vino:#7B0C25;--gris:#706A63;--titulo:"ivyora-display",Georgia,serif;--texto:"ivyora-text",Georgia,serif}
+body{background:#F7F1EB url(img/papel.webp) 0 0/256px;background-blend-mode:multiply;font-size:20px}
+.fondo{opacity:.6}
+h1,h2,#final .total{font-weight:300;color:var(--vino);text-transform:uppercase}
+.antetitulo{font-style:italic;color:var(--coral);letter-spacing:.15em;font-size:20px;line-height:1.3}
+.primario{position:relative;border-radius:0;background:var(--coral);min-width:176px;min-height:50px;padding:12px 24px;font-size:20px;letter-spacing:.1em;text-transform:uppercase;line-height:1;box-shadow:0 16px 28px -12px rgb(56 2 12/.5)}
+@media(hover:hover){.primario:hover{background:#D63A51}}
+#portada{padding-inline:max(24px,calc(50vw - 480px))}
+#portada p.antetitulo{margin:0 0 26px}
+#portada h1{font-size:clamp(33px,9.2vw,37px);letter-spacing:.1em;line-height:1.05}
+#portada .nota{margin:26px 0 34px;color:var(--gris);letter-spacing:.15em;line-height:1.6;text-transform:uppercase;font-size:clamp(16px,4.6vw,20px)}
+#portada .hueco{width:min(100%,42vh,380px)}
+#juego{padding-inline:max(24px,calc(50vw - 380px))}
+.tarjeta h2{font-size:24px;letter-spacing:.04em;line-height:1.15}
+.opciones{max-width:640px;margin-inline:auto;gap:12px}
+.avance i{width:10px;height:10px;border:1px solid var(--olivo)}
+.avance i.hecho{background:var(--naranja);border-color:var(--naranja)}.avance i.hoy{background:var(--coral);border-color:var(--coral);transform:scale(1.4)}
+.opcion{border:1px solid transparent;border-radius:0;background:#FEFCFB url(img/papel.webp) 0 0/256px;background-blend-mode:multiply;padding:12px 19px;gap:16px;min-height:64px;line-height:1.3;box-shadow:0 5px 11px rgb(0 0 0/.1),0 19px 19px rgb(0 0 0/.07)}
+.opcion b{border:1px solid var(--olivo);color:var(--olivo);font-size:18px;font-weight:400}
+@media(hover:hover){.opcion:not(:disabled):hover{border-color:var(--coral)}.opcion:not(:disabled):hover b{border-color:var(--coral);color:var(--coral)}}
+.contestada .opcion b{border-color:currentColor;color:inherit}
+.opcion.bien{border-color:transparent}
+.opcion.mal{background-color:#EADFD5}
+.aviso{font-style:italic;font-weight:400;color:var(--coral);font-size:20px}
+#final p{font-style:italic;color:var(--coral);font-size:24px}
+#final .total{font-size:clamp(68px,19vw,120px);letter-spacing:.1em;margin:16px 0}
+#final h2{font-family:var(--texto);font-weight:400;color:var(--gris);text-transform:none;font-size:clamp(20px,5.4vw,24px);line-height:1.5}
+#final .otra{color:var(--gris);font-size:16px}
+@media(min-width:760px){#portada h1{font-size:46px;letter-spacing:.15em;line-height:1.1}.tarjeta h2{font-size:clamp(30px,5.2vh,46px);line-height:1.05}.opciones{gap:14px}}
+@media(max-height:620px){#portada h1{font-size:28px}#portada p.antetitulo,#portada .nota{margin-block:10px;font-size:15px}.tarjeta h2{font-size:21px}.opcion{min-height:50px;padding-block:6px;font-size:17px}}
+</style></head><body>
+<div class="fondo"></div>
+<canvas id="detras" aria-hidden="true"></canvas>
+<img class="montoncito lejos" src="img/montoncito.webp" alt="">
+
+<section class="pantalla" id="portada">
+  <div class="hueco" data-flor></div>
+  <div>
+    <p class="antetitulo">¡Pon a prueba tus conocimientos!</p>
+    <h1>¿Qué tan bien conoces a Gloria y Alejandro?</h1>
+    <p class="nota">6 preguntas, 15 segundos cada una.<br>Solo tienes una oportunidad, ¡sin presión! 😅</p>
+    <button class="primario" id="jugar" type="button">¡A jugar! 💪🏻</button>
+  </div>
+</section>
+
+<section class="pantalla" id="juego" hidden>
+  <div class="avance" role="img"></div>
+  <div class="reloj" data-flor><img class="guino" alt=""></div>
+  <div class="tarjeta"><h2 tabindex="-1"></h2><div class="aviso" aria-live="polite"></div><div class="opciones"></div></div>
+</section>
+
+<section class="pantalla" id="final" hidden>
+  <div style="grid-row:2">
+    <p>Acertaste</p>
+    <div class="total" tabindex="-1"></div>
+    <h2></h2>
+    <button class="otra" type="button">Reiniciar la demo</button>
+  </div>
+</section>
+
+<div class="puerta i"></div><div class="puerta d"></div>
+<button class="sonido" type="button" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="tache" d="m16 10 4 4m0-4-4 4"/></svg></button>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+
+<script>
+{
+/* ===== Contenido ===== */
+// DEMO: en producción la respuesta correcta no viaja al navegador; la califica el servidor.
+const PREGUNTAS = [
+  {p:'¿Dónde comenzó nuestra historia?', o:['En una fiesta de amigos','En clases de salsa','Por una aplicación de citas'], ok:1, guino:'salsa'},
+  {p:'¿Dónde fue nuestro primer beso?', o:['En un elevador','Bailando','En el parque, comiendo churros'], ok:0, guino:'elevador'},
+  {p:'¿Cuál es nuestra tradición navideña en pareja?', o:['Construir una casa de jengibre','Jugar juegos de mesa y ver la misma película','Cenar pollo frito'], ok:2, guino:'pollo'},
+  {p:'¿Dónde fue nuestra pedida de matrimonio?', o:['En Madrid','En Sevilla','En Granada'], ok:1, guino:'abanico'},
+  {p:'¿Qué pasó después de nuestro primer beso?', o:['Alejandro se mareó','Glo salió corriendo','Los dos tuvieron una reacción alérgica'], ok:1, guino:'corre'},
+  {p:'¿Qué frase lleva grabada el anillo de compromiso de Glo?', o:['Siempre tú y yo','Mi hogar eres tú','Para toda la vida'], ok:1, guino:'anillo'}
+];
+const SEGUNDOS = 15, PETALOS = 15;
+const BIEN = ['¡Eso!','¡Le atinaste!','¡Te la sabes!','¡Olé!','¡Exacto!','¡Qué buena memoria!'];
+const MAL = ['¡Uy, casi!','¡Ay, no!','¡Por poquito!'];
+const CIERRE = n => n===6 ? '¿Seguro que no estuviste ahí? ¡Te las sabes todas!' : n>3 ? '¡Nos conoces muy bien!' : n>1 ? 'Vas bien, pero nos debes un café para ponerte al día.' : 'Tranqui, en la boda te contamos todo.';
+const LLAVE = 'gya-quiz-demo';
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s), azar = (a,b) => a+Math.random()*(b-a), pausa = ms => new Promise(r=>setTimeout(r,ms));
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const revuelve = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a };
+const IMG = {}; const carga = n => new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=`img/${n}.webp`;IMG[n]=i});
+const SUELTOS = ['p1','p2','p3','p4','p5','p6'];
+
+/* ===== Sonido (sintetizado, sin archivos) ===== */
+let audio=null, suena=true;
+function nota(f,t=.09,v=.12,tipo='sine',f2=f,cuando=0){
+  if(!suena||!audio) return; const a=audio.currentTime+cuando,o=audio.createOscillator(),g=audio.createGain();
+  o.type=tipo;o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(f2,a+t);g.gain.setValueAtTime(v,a);g.gain.exponentialRampToValueAtTime(.0008,a+t);
+  o.connect(g).connect(audio.destination);o.start(a);o.stop(a+t+.02);
+}
+const pop = u => nota(u?620:430,.07,u?.16:.09,'sine',u?1150:760);
+const fiesta = () => [523,659,784,1047].forEach((f,i)=>nota(f,.28,.1,'triangle',f,i*.075));
+const uy = () => { nota(330,.2,.09,'triangle',290); nota(262,.32,.09,'triangle',205,.16) };
+const ding = () => { nota(988,.5,.1); nota(784,.7,.1,'sine',784,.22) };
+
+/* ===== Lienzo: flor-reloj, pétalos y montoncito ===== */
+const cv=$('#lienzo'), cx=cv.getContext('2d'), cv2=$('#detras'), ca=cv2.getContext('2d'); // ca: detrás de las tarjetas
+ let W=0,H=0,dpr=1, vivos=[];
+const flor={ver:false,x:0,y:0,r:0,quedan:[],nace:0,mezcla:0,late:0,num:'',sale:0};
+function mide(){
+  dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+  for(const [c,g] of [[cv,cx],[cv2,ca]]){c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)} ubica();
+}
+function ubica(){ const c=document.querySelector('.pantalla:not([hidden]) [data-flor]'); if(!c) return; const b=c.getBoundingClientRect(); flor.x=b.left+b.width/2; flor.y=b.top+b.height/2; flor.r=Math.min(b.width,b.height)/2*.97 }
+function dibuja(c,p){ const w=p.h*p.img.width/p.img.height; c.save(); c.translate(p.x,p.y); c.rotate(p.a); c.scale(p.f,1); c.globalAlpha=p.o??1; c.drawImage(p.img,-w/2,-p.h/2,w,p.h); c.restore() }
+function petalo(o){ vivos.push(Object.assign({img:IMG[SUELTOS[Math.random()*6|0]],h:azar(46,78),x:W/2,y:0,vx:0,vy:0,a:azar(0,6.3),va:azar(-3,3),f:1,ff:azar(0,6.3),vf:azar(2,5),t:azar(0,9)},o)) }
+function explota(x,y,n=38,fuerza=1){ if(quieto) return; for(let i=0;i<n;i++){const g=azar(-Math.PI,0)+azar(-.25,.25),v=azar(260,980)*fuerza; petalo({x,y,vx:Math.cos(g)*v,vy:Math.sin(g)*v-160})} }
+function pintaFlor(t){
+  if(!flor.ver) return; const e=(t-flor.nace)/1000, s=1+flor.late*.09, paso=Math.PI*2/PETALOS, L=flor.r*.94;
+  let fuera=1; if(flor.sale){fuera=Math.max(0,1-(t-flor.sale)/260); if(!fuera){flor.ver=false;return}}
+  ca.save(); ca.globalAlpha=fuera;
+  for(let i=0;i<PETALOS;i++){ if(!flor.quedan[i]) continue;
+    const q=quieto?1:Math.max(0,Math.min(1,(e-i*.028)/.42)), z=q?1+2.2*Math.pow(q-1,3)+1.2*Math.pow(q-1,2):0; if(z<=0) continue;
+    const a=i*paso+Math.sin(t/900+i*1.7)*.025, l=L*z*s; ca.save(); ca.translate(flor.x,flor.y); ca.rotate(a); ca.translate(0,-flor.r*.04*s);
+    const w=l*.42; ca.drawImage(IMG['hoja-a'],-w/2,-l,w,l); if(flor.mezcla>0){ca.globalAlpha=fuera*flor.mezcla;ca.drawImage(IMG['hoja-b'],-w/2,-l,w,l)} ca.restore(); }
+  const c=flor.r*.74*s*(quieto?1:Math.min(1,Math.max(0,e/.3))); ca.drawImage(IMG.centro,flor.x-c/2,flor.y-c/2,c,c);
+  if(flor.num!==''){ca.fillStyle='#1C290D';ca.font=`400 ${flor.r*.36}px ${getComputedStyle(document.body).fontFamily}`;ca.textAlign='center';ca.textBaseline='middle';ca.fillText(flor.num,flor.x,flor.y+flor.r*.02)}
+  ca.restore();
+}
+function suelta(i){ // el pétalo i se desprende de la flor
+  if(!flor.quedan[i]) return; flor.quedan[i]=false; if(quieto) return; const a=i*Math.PI*2/PETALOS, r=flor.r*.51;
+  petalo({img:IMG[flor.mezcla>.5?'hoja-b':'hoja-a'],h:flor.r*.94,x:flor.x+Math.sin(a)*r,y:flor.y-Math.cos(a)*r,a,vx:Math.sin(a)*130,vy:-110,va:azar(-2,2),ff:0,vf:azar(1.5,3),centro:true,atras:true});
+}
+let antes=0;
+function cuadro(t){
+  const d=Math.min(.034,(t-antes)/1000||0); antes=t; cx.clearRect(0,0,W,H); ca.clearRect(0,0,W,H);
+  flor.late*=Math.pow(.004,d);
+  vivos=vivos.filter(p=>{ p.t+=d;
+    if(p.mueve){ if(!p.mueve(p,d)) p.mueve=null }
+    else { p.vy+=430*d; const k=Math.exp(-2.1*d); p.vx=p.vx*k+Math.sin(p.t*3)*55*d; p.vy*=k; if(p.centro) p.vx+=(W/2-p.x)*.5*d; p.x+=p.vx*d; p.y+=p.vy*d }
+    if(p.x>W+80) return false; p.a+=p.va*d; p.ff+=p.vf*d; p.f=Math.cos(p.ff); if(Math.abs(p.f)<.22) p.f=p.f<0?-.22:.22;
+    if(p.centro) p.o=Math.max(0,Math.min(1,(H-24-p.y)/70));
+    if(p.y>H+90&&p.vy>0) return false; dibuja(p.atras?ca:cx,p); return true });
+  pintaFlor(t); requestAnimationFrame(cuadro);
+}
+
+/* ===== Guiños por acierto ===== */
+const muestra = (n,c,ms=1700) => { const i=$('.guino'); i.src=`img/${n}.webp`; i.className='guino on '+c; setTimeout(()=>{i.className='guino'},ms) };
+const GUINOS = {
+  salsa(){ for(let k=0;k<5;k++){ const x0=W*(.14+.18*k), y0=flor.y+azar(-60,70), dir=k%2?1:-1; for(const m of [0,Math.PI]){ let g=m,e=0; petalo({h:62,img:IMG[m?'p4':'p2'],va:7*dir,vf:0,ff:0,mueve(p,d){e+=d;g+=7.5*dir*d;p.x=x0+Math.cos(g)*36+Math.sin(e*3)*22;p.y=y0+Math.sin(g)*36;p.o=Math.min(1,e*5);return e<1.7}}) } } return 2300 },
+  elevador(){ return 1000 },
+  pollo(){ muestra('pollo','pum'); return 2200 },
+  abanico(){ muestra('abanico','abre',1900); return 2300 },
+  corre(){ // sale corriendo: una ráfaga de pétalos cruza la pantalla
+    if(quieto) return 1500; const y0=flor.y+flor.r*.2; for(let i=0;i<34;i++){ const v=azar(1.1,1.7)*W, y1=y0+azar(-90,90), g=azar(0,6); let e=-i*.028; petalo({x:-80,y:y1,h:azar(44,74),va:azar(4,9),mueve(p,d){e+=d;p.x=-80+Math.max(0,e)*v;p.y=y1+Math.sin(e*9+g)*22;p.vx=v*.6;return p.x<W+90}}) }
+    nota(300,.5,.07,'triangle',1100); return 1900 },
+  anillo(){ if(!quieto) for(let i=0;i<24;i++){ const a=i/24*Math.PI*2,x0=azar(0,W),y0=azar(0,H*.8),g0=a+Math.PI/2; let e=-i*.008; petalo({h:44,x:x0,y:y0,vf:0,ff:0,va:0,a:g0,mueve(p,d){e+=d;const q=Math.max(0,Math.min(1,e/.75)),s=1-Math.pow(1-q,3),b=a+e*.9,r=flor.r*1.08;p.x=x0+(flor.x+Math.cos(b)*r-x0)*s;p.y=y0+(flor.y+Math.sin(b)*r-y0)*s;p.a=b+Math.PI/2;return e<1.75}}) } muestra('anillo','pum',1900); return 2400 }
+};
+async function puertas(entre){ // cierran, cambia la pregunta y abren
+  const p=document.querySelectorAll('.puerta'); if(quieto){entre();return} p.forEach(e=>e.classList.add('viva')); void p[0].offsetWidth; p.forEach(e=>e.classList.add('cerrada'));
+  await pausa(650); ding(); entre(); await pausa(550); p.forEach(e=>e.classList.remove('cerrada')); await pausa(560); p.forEach(e=>e.classList.remove('viva'));
+}
+
+/* ===== Juego ===== */
+let actual=-1, respuestas=[], abierta=false, lleva=0, ult=0, caidos=0;
+const ver = id => { document.querySelectorAll('.pantalla').forEach(s=>s.hidden=s.id!==id); ubica() };
+function renace(num){ ubica(); Object.assign(flor,{ver:true,quedan:Array(PETALOS).fill(true),nace:performance.now(),mezcla:0,late:0,num,sale:0}) }
+function pinta(i){
+  actual=i; const q=PREGUNTAS[i]; ver('juego'); $('.montoncito').className='montoncito'; $('.tarjeta').classList.remove('contestada','entra');
+  $('.avance').innerHTML=PREGUNTAS.map((_,k)=>`<i class="${k<i?'hecho':k===i?'hoy':''}"></i>`).join(''); $('.avance').setAttribute('aria-label',`Pregunta ${i+1} de ${PREGUNTAS.length}`);
+  $('.tarjeta h2').textContent=q.p; $('.aviso').textContent='';
+  const o=$('.opciones'); o.textContent='';
+  revuelve([0,1,2]).forEach((n,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='opcion'; b.dataset.n=n; b.innerHTML=`<b>${'ABC'[k]}</b><span></span>`; b.lastChild.textContent=q.o[n]; b.onclick=e=>responde(b,e); o.append(b) });
+  void o.offsetWidth; $('.tarjeta').classList.add('entra'); renace(SEGUNDOS); $('.tarjeta h2').focus({preventScroll:true});
+  lleva=-.9; ult=performance.now(); caidos=0; abierta=true;
+}
+setInterval(()=>{ // un pétalo por segundo; se pausa si la pestaña no está a la vista
+  const t=performance.now(), d=(t-ult)/1000; ult=t; if(!abierta||document.hidden) return; lleva+=Math.min(d,.5);
+  flor.mezcla=Math.max(0,Math.min(1,(lleva-5)/6));
+  while(caidos<Math.floor(lleva)&&caidos<PETALOS){ suelta(caidos); caidos++; const falta=SEGUNDOS-caidos; flor.num=falta; pop(falta<5); flor.late=falta<5?1.5:.6 }
+  if(lleva>=SEGUNDOS) responde(null);
+},50);
+async function responde(b,e){
+  if(!abierta) return; abierta=false; const q=PREGUNTAS[actual], bien=!!b&&+b.dataset.n===q.ok;
+  respuestas.push({bien,seg:Math.round(Math.max(0,lleva)*10)/10}); $('.tarjeta').classList.add('contestada'); document.querySelectorAll('.opcion').forEach(x=>x.disabled=true);
+  let espera=1500, puerta=false;
+  if(bien){
+    const r=b.getBoundingClientRect(), x=e?.clientX||r.left+r.width/2, y=e?.clientY||r.top+r.height/2;
+    b.style.setProperty('--x',x-r.left+22+'px'); b.style.setProperty('--y',y-r.top+14+'px'); b.classList.add('bien'); b.firstChild.textContent='✓';
+    $('.aviso').textContent=BIEN[actual]; fiesta(); navigator.vibrate?.(30); explota(x,y); flor.sale=performance.now(); espera=GUINOS[q.guino](); puerta=q.guino==='elevador';
+  } else {
+    if(b){ b.classList.add('mal'); b.firstChild.textContent='✕'; suelta(flor.quedan.indexOf(true)) }
+    $('.aviso').textContent=b?MAL[Math.random()*3|0]:'¡Se nos fue el tiempo!'; uy();
+  }
+  await pausa(espera); const sigue=()=>actual+1<PREGUNTAS.length?pinta(actual+1):termina();
+  if(puerta) puertas(()=>{sigue();lleva=-1.9;flor.nace+=900}); else sigue();
+}
+function termina(){
+  try{localStorage.setItem(LLAVE,JSON.stringify(respuestas))}catch{}
+  flor.sale=performance.now(); muestraFinal(true);
+}
+function muestraFinal(fiestota){
+  ver('final'); const n=respuestas.filter(r=>r.bien).length;
+  $('.total').textContent=`${n} de ${PREGUNTAS.length}`; $('#final h2').textContent=CIERRE(n);
+  $('.total').focus({preventScroll:true});
+  $('.montoncito').className='montoncito'+(fiestota&&!quieto?' vuela':''); if(quieto) return;
+  if(fiestota){ fiesta(); setTimeout(()=>{ if(!$('#final').hidden) $('.montoncito').className='montoncito' },1900); // sale volando y luego se vuelve a formar
+    for(let i=0;i<85;i++) petalo({x:W/2+azar(-1,1)*Math.min(W*.5,340),y:H-azar(0,70),vx:azar(-460,460),vy:azar(-2500,-900),h:azar(46,88),atras:i%5>1}) }
+}
+// Lluvia continua: solo al terminar, por detrás del texto, para que el confeti nunca se corte
+setInterval(()=>{ if(!quieto&&!document.hidden&&!$('#final').hidden&&vivos.length<110) petalo({x:azar(-20,W+20),y:-70,vy:azar(60,200),h:azar(44,80),atras:true}) },Math.max(90,240-innerWidth*.1));
+
+/* ===== Controles ===== */
+$('#jugar').onclick=()=>{ try{audio=audio||new (window.AudioContext||webkitAudioContext)();audio.resume()}catch{} pop(1); respuestas=[]; flor.sale=performance.now(); $('#portada').style.pointerEvents='none'; setTimeout(()=>{$('#portada').style.pointerEvents='';pinta(0)},quieto?0:300) };
+$('.sonido').onclick=e=>{ suena=!suena; e.currentTarget.setAttribute('aria-pressed',suena) };
+$('.otra').onclick=()=>{ try{localStorage.removeItem(LLAVE)}catch{} respuestas=[]; vivos=[]; $('.montoncito').className='montoncito lejos'; ver('portada'); renace(''); $('#jugar').focus({preventScroll:true}) };
+addEventListener('keydown',e=>{ if($('#juego').hidden||e.metaKey||e.ctrlKey||e.altKey) return; const k='abc'.indexOf(e.key.toLowerCase()), n=k>=0?k:'123'.indexOf(e.key); if(n>=0&&e.key.length===1) document.querySelectorAll('.opcion')[n]?.click() });
+addEventListener('resize',mide);
+
+Promise.all([...SUELTOS,'hoja-a','hoja-b','centro','pollo','anillo','abanico'].map(carga)).then(()=>{
+  mide(); let previas=null; try{previas=JSON.parse(localStorage.getItem(LLAVE))}catch{}
+  requestAnimationFrame(cuadro);
+  if(Array.isArray(previas)&&previas.length===PREGUNTAS.length){respuestas=previas;muestraFinal(false)} else renace('');
+});
+}
+</script></body></html>
