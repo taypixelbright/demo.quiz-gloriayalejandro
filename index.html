@@ -197,7 +197,7 @@ const cv=$('#lienzo'), cx=cv.getContext('2d'), cv2=$('#detras'), ca=cv2.getConte
  let W=0,H=0,dpr=1, vivos=[];
 const flor={ver:false,x:0,y:0,r:0,quedan:[],nace:0,mezcla:0,late:0,num:'',sale:0};
 function mide(){
-  dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+  dpr=Math.min(devicePixelRatio||1,2); W=cv.clientWidth||innerWidth; H=cv.clientHeight||innerHeight;
   for(const [c,g] of [[cv,cx],[cv2,ca]]){c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)} ubica();
 }
 function ubica(){ const c=document.querySelector('.pantalla:not([hidden]) [data-flor]'); if(!c) return; const b=c.getBoundingClientRect(); flor.x=b.left+b.width/2; flor.y=b.top+b.height/2; flor.r=Math.min(b.width,b.height)/2*.97 }
@@ -276,7 +276,8 @@ async function responde(b,e){
   if(bien){
     const r=b.getBoundingClientRect(), x=e?.clientX||r.left+r.width/2, y=e?.clientY||r.top+r.height/2;
     b.style.setProperty('--x',x-r.left+22+'px'); b.style.setProperty('--y',y-r.top+14+'px'); b.classList.add('bien'); b.firstChild.textContent='✓';
-    $('.aviso').textContent=BIEN[actual]; fiesta(); navigator.vibrate?.(30); explota(x,y); flor.sale=performance.now(); espera=GUINOS[q.guino](); puerta=q.guino==='elevador';
+    $('.aviso').textContent=BIEN[actual]; fiesta(); navigator.vibrate?.(30); explota(W/2,r.top+r.height/2); // siempre desde el centro, no desde donde se tocó
+    flor.sale=performance.now(); espera=GUINOS[q.guino](); puerta=q.guino==='elevador';
   } else {
     if(b){ b.classList.add('mal'); b.firstChild.textContent='✕'; suelta(flor.quedan.indexOf(true)) }
     $('.aviso').textContent=b?MAL[Math.random()*3|0]:'¡Se nos fue el tiempo!'; uy();
@@ -304,7 +305,7 @@ $('#jugar').onclick=()=>{ try{audio=audio||new (window.AudioContext||webkitAudio
 $('.sonido').onclick=e=>{ suena=!suena; e.currentTarget.setAttribute('aria-pressed',suena) };
 $('.otra').onclick=()=>{ try{localStorage.removeItem(LLAVE)}catch{} respuestas=[]; vivos=[]; $('.montoncito').className='montoncito lejos'; ver('portada'); renace(''); $('#jugar').focus({preventScroll:true}) };
 addEventListener('keydown',e=>{ if($('#juego').hidden||e.metaKey||e.ctrlKey||e.altKey) return; const k='abc'.indexOf(e.key.toLowerCase()), n=k>=0?k:'123'.indexOf(e.key); if(n>=0&&e.key.length===1) document.querySelectorAll('.opcion')[n]?.click() });
-addEventListener('resize',mide);
+new ResizeObserver(mide).observe(cv);
 
 Promise.all([...SUELTOS,'hoja-a','hoja-b','centro','pollo','anillo','abanico'].map(carga)).then(()=>{
   mide(); let previas=null; try{previas=JSON.parse(localStorage.getItem(LLAVE))}catch{}
